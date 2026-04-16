@@ -202,7 +202,7 @@ def load_and_train():
     # Keep only binary labels
     df = df[df["sentiment"].isin(["positive", "negative"])].dropna(subset=["review", "sentiment"]).copy()
     if df.empty:
-        return None, "❌ **No valid rows found in dataset.**"
+        return None, " **No valid rows found in dataset.**"
 
     df["label"] = df["sentiment"].map({"positive": 1, "negative": 0})
     df["clean"] = df["review"].apply(preprocess)
